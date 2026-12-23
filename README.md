@@ -85,14 +85,14 @@ All agents share five core principles, each adapted to the specific concerns of 
 
 ### Model tiers
 
-Agents that make high-stakes, nuanced judgements run on `claude-opus-4-6`:
+Agents that make high-stakes, nuanced judgements run on `claude-opus-5`:
 
 - `code-reviewer` — final quality gate before merge
 - `security-engineer` — security design authority
 - `systems-architect` — architectural decision authority
 - `systematic-debugger` — complex, multi-hypothesis fault diagnosis
 
-All other agents run on `claude-sonnet-4-6`.
+All other agents use `model: inherit`, so they run on whichever model your Claude Code session uses.
 
 ## Customising for your stack
 
