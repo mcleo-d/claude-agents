@@ -1,7 +1,7 @@
 # Consolidation and Skills evaluation report: audit items 2, 3, 5, 6
 
-Story: ST-411. Parent goal: GL-61 (agent inheritance and governed self-healing).
-Source: `docs/audits/2026-08-10-capability-audit.md` (Story ST-401), backlog
+Parent programme: agent inheritance and governed self-healing.
+Source: `docs/audits/2026-08-10-capability-audit.md`, backlog
 items 2, 3, 5 and 6.
 
 ## Purpose
@@ -194,7 +194,7 @@ This is a sketch for a future governed-loop Story to execute and for
 
 ```text
 $ git log --follow --oneline -- agents/londonjs-content-creator.md
-4dddbd8 [agents] Promote host-only agents to upstream (ST-281, GL-41): londonjs-content-creator
+4dddbd8 [agents] Promote host-only agents to upstream: londonjs-content-creator
 ```
 
 The commit message itself, "Promote **host-only** agents to **upstream**",
@@ -264,7 +264,7 @@ there. **What stays:** every other agent, the CI workflow, `CODEOWNERS`
 unaffected; `model: inherit` (the one frontmatter setting the audit
 already flagged as ahead of the rest of the roster) travels with the file
 unchanged. **Trade-off:** this is a one-file, low-risk move with a single
-documented consumer, but it reverses the ST-281/GL-41 promotion decision
+documented consumer, but it reverses the earlier promotion decision
 that put it here; that decision's original rationale is not visible in
 this repo (the commit message states the action, not the reason), so the
 governed-loop Story executing this should confirm with whoever made that
@@ -338,7 +338,7 @@ is demonstrably a downstream dependency, documented in this repository's
 own `README.md` as the merge gate and reinforced by the live
 `CODEOWNERS` review requirement. **Retain `deploy-checklist` and
 `systematic-debugger` provisionally**, but flag both for the governed loop
-under GL-61 to confirm with real evidence (a stored checklist, a stored
+under the governance programme to confirm with real evidence (a stored checklist, a stored
 debug report, or a citation from a consuming repository) rather than
 carrying the audit's assumption forward unverified. **Trade-off:** downgrading
 either now would be an assertion in the same direction the audit warned
@@ -415,7 +415,7 @@ the split, not a reason to reject it.
 | Item | Recommendation | Effort | Risk | Blocked on |
 |---|---|---|---|---|
 | 2. Content family | Single parameterised agent (`content-writer.md`); 55-line exercised draft, under the repo's 50-90 line target | Medium: merge 3 files, update `README.md` table and cross-references | Low-medium: loses independent auto-invocation trigger per writing task | None; ready for a governed-loop Story |
-| 3. `londonjs-content-creator` | Relocate to `mcleo-d/london-js-slides` | Low: one file move, one `AGENTS.md` path update | Low: single documented consumer, reverses an undocumented prior promotion decision | Confirmation from whoever made the ST-281/GL-41 promotion call that its rationale no longer applies |
+| 3. `londonjs-content-creator` | Relocate to `mcleo-d/london-js-slides` | Low: one file move, one `AGENTS.md` path update | Low: single documented consumer, reverses an undocumented prior promotion decision | Confirmation from whoever made the earlier promotion call that its rationale no longer applies |
 | 5. Relay agents | Retain `code-reviewer` (evidenced gate); retain `deploy-checklist` and `systematic-debugger` provisionally, unverified | Low: no change now; verification effort for the other two | Low: no action taken; provisional retention is the safe default | Evidence of a stored `deploy-checklist`/`systematic-debugger` artifact or a citation from a consuming repo |
 | 6. Skills split | Split the six named Procedures blocks into Skills, one per procedure | Medium-high: first Skills usage in the repo; needs a `skills/` convention and CI coverage | Medium: extraction must preserve each procedure's linked accountability rule or the guardrail is lost | A `skills/` directory convention and CI lint coverage do not yet exist; needs the same governed-loop Story as item 2 if both land together |
 
@@ -425,5 +425,5 @@ This Story is read-only-plus-report: no agent definitions in `agents/`
 were modified to produce it, and the exercised merge draft referenced in
 item 2 was written to a scratch path outside this repository and removed,
 not committed. All four recommendations above are proposals for the named
-pen decision and the governed loop under GL-61 to accept, refine or
+pen decision and the governed loop under the governance programme to accept, refine or
 reject; this report does not self-approve any of them.

@@ -50,3 +50,19 @@ jobs:
 
       - name: Lint markdown
         run: markdownlint "**/*.md" --ignore node_modules
+
+  public-references:
+    name: No internal references
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check tracked files for work-item IDs and machine names
+        run: |
+          set +e
+          git grep -nE '\b(ST|GL)-[0-9]+\b|mac-mini|mac-primary' -- . ':!.github/workflows/ci.yml'
+          status=$?
+          set -e
+          if [ "$status" -eq 0 ]; then echo "Internal references found. Reword them before merging."; exit 1; fi
+          if [ "$status" -ne 1 ]; then echo "git grep failed with status $status."; exit "$status"; fi
+          echo "No internal references."

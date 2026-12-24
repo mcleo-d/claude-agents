@@ -1,6 +1,6 @@
 # Capability audit: agent definitions for the Fable 5 / Sonnet 5 era
 
-Story: ST-401. Parent goal: GL-61 (agent inheritance and governed self-healing).
+Parent programme: agent inheritance and governed self-healing.
 
 ## Purpose
 
@@ -8,7 +8,7 @@ This audit grades every agent definition in the canonical `mcleo-d/claude-agents
 repository against current-model reality, then dispositions the six open
 "ghost" board Stories that predate this audit. It is read-only: no agent
 files were modified. The output is a modernisation queue for the governed
-loop chartered under GL-61, not a set of applied changes.
+loop chartered under the governance programme, not a set of applied changes.
 
 ## Enumeration
 
@@ -19,7 +19,7 @@ find agents -maxdepth 1 -type f -name '*.md' | sort | wc -l
 ```
 
 Result: **22** agent definitions. The count is not assumed from prior
-Stories: several of those (ST-55) reference "18", which is stale, since the
+Stories: several of those reference "18", which is stale, since the
 tree has grown since.
 
 A second check confirms there is no separate skills directory to enumerate:
@@ -84,17 +84,17 @@ Tally: 16 keep, 6 modernise, 0 retire.
 ## Ghost Story dispositions
 
 Six board Stories predate this audit and are dispositioned here as required
-by GL-61 governance. None were independently re-opened or edited; each
+by the governance programme. None were independently re-opened or edited; each
 disposition below is a proposal for the orchestrator to action.
 
 | Ghost | Summary | Disposition | Reason |
 |---|---|---|---|
-| ST-53 | 2 stale agents | Absorbed by this audit | ST-401 supersedes the narrow "2 stale agents" framing with a full 22-definition grading pass, which finds the stale-reference problem is a repository-wide `model:` pin issue (21 of 22 files), not isolated to two agents. |
-| ST-54 | First agent-retro | Absorbed by this audit | This audit is functionally the first agent-retro required by GL-61: every definition graded keep/modernise/retire with dated evidence, per the Definition of Done. |
-| ST-55 | Audit all 18 | Absorbed by this audit | The "18" figure is itself stale; enumeration here confirms 22 definitions exist on `main`. ST-401 supersedes ST-55 with a verified count and full grading. |
-| ST-56 | factory.ai reverse sync | Superseded by ST-402 (distribution) | Syncing definitions between this canonical repo and factory.ai is a distribution/propagation mechanism, out of scope for a read-only-plus-report audit. It belongs in the successor Story chartered to govern how canonical outputs reach and return from external tools. |
-| ST-57 | Single source of truth | Superseded by ST-403 (governed loop) | Enforcing SSOT is an ongoing governance mechanism (ownership, drift detection, review cadence), not a one-off audit output. ST-403 is the named successor chartered for the governed loop this requires. |
-| ST-65 | technical-writer agent | Absorbed by this audit | `agents/technical-writer.md` already exists on `main` (merged via PR #22, 2026-05-25 per repository history): the ghost's proposal is fulfilled. This audit additionally flags it (row 21 above) for the content-family duplication modernisation candidate. |
+| Earlier item 1 | 2 stale agents | Absorbed by this audit | This audit supersedes the narrow "2 stale agents" framing with a full 22-definition grading pass, which finds the stale-reference problem is a repository-wide `model:` pin issue (21 of 22 files), not isolated to two agents. |
+| Earlier item 2 | First agent-retro | Absorbed by this audit | This audit is functionally the first agent-retro required by the governance programme: every definition graded keep/modernise/retire with dated evidence, per the Definition of Done. |
+| Earlier item 3 | Audit all 18 | Absorbed by this audit | The "18" figure is itself stale; enumeration here confirms 22 definitions exist on `main`. This audit supersedes it with a verified count and full grading. |
+| Earlier item 4 | factory.ai reverse sync | Superseded by the distribution work item | Syncing definitions between this canonical repo and factory.ai is a distribution/propagation mechanism, out of scope for a read-only-plus-report audit. It belongs in the successor Story chartered to govern how canonical outputs reach and return from external tools. |
+| Earlier item 5 | Single source of truth | Superseded by the governed-loop work item | Enforcing SSOT is an ongoing governance mechanism (ownership, drift detection, review cadence), not a one-off audit output. That work item is the named successor chartered for the governed loop this requires. |
+| Earlier item 6 | technical-writer agent | Absorbed by this audit | `agents/technical-writer.md` already exists on `main` (merged via PR #22, 2026-05-25 per repository history): the ghost's proposal is fulfilled. This audit additionally flags it (row 21 above) for the content-family duplication modernisation candidate. |
 
 ## Modernisation backlog (proposals only, no changes made)
 
@@ -138,5 +138,5 @@ not an instruction to act now.
 
 This Story is read-only-plus-report: no agent definitions were edited.
 All six backlog items and the ghost-Story dispositions above are proposals
-for the governed loop under GL-61 to accept, refine, or reject; this
+for the governed loop under the governance programme to accept, refine, or reject; this
 audit does not self-approve any of them.

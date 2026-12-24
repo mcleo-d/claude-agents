@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/mcleo-d/claude-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/mcleo-d/claude-agents/actions/workflows/ci.yml)
 
-A collection of 19 Claude Code subagent definitions that form a complete virtual engineering team. Drop them into your `~/.claude/agents/` directory and Claude Code gains a bench of senior practitioners — each with deep domain expertise, clear accountability to the others, and a shared set of engineering principles.
+A collection of 20 Claude Code subagent definitions that form a complete virtual engineering team. Drop them into your `~/.claude/agents/` directory and Claude Code gains a bench of senior practitioners — each with deep domain expertise, clear accountability to the others, and a shared set of engineering principles.
 
 ## What this is
 
@@ -31,6 +31,7 @@ The collection covers the full delivery lifecycle:
 | `deploy-checklist` | Pre-deployment go/no-go validation for cloud and edge targets | Immediately before promoting a build to staging or production |
 | `scrum-master` | Sprint ceremonies, Definition of Done, retrospectives, DORA metrics | Sprint facilitation, process health, team impediments |
 | `content-writer` | General content, technical documentation, release notes — three parameterised modes | Drafting or revising content, docs, or release notes; state which mode |
+| `london-js-content-creator` | London.js community content, inclusive and on-brand | Any London.js listing, deck, website copy or message |
 
 ## Installation
 
@@ -92,7 +93,7 @@ Agents that make high-stakes, nuanced judgements run on `claude-opus-5`:
 - `systems-architect` — architectural decision authority
 - `systematic-debugger` — complex, multi-hypothesis fault diagnosis
 
-All other agents use `model: inherit`, so they run on whichever model your Claude Code session uses.
+All other engineering agents use `model: inherit`, so they run on whichever model your Claude Code session uses. `london-js-content-creator` is a community agent and pins `claude-sonnet-5-5`.
 
 ## Customising for your stack
 
