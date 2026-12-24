@@ -55,7 +55,7 @@ Every agent file follows this structure:
 name: <kebab-case-name>
 description: "<trigger description — written from the perspective of when to invoke this agent>"
 tools: <comma-separated list from: Read, Glob, Grep, Write, Edit>
-model: claude-sonnet-4-6 | claude-opus-4-6
+model: claude-opus-5 | inherit
 ---
 
 <Opening persona paragraph — one paragraph establishing identity, domain, and read-only/read-write stance>
@@ -78,7 +78,7 @@ model: claude-sonnet-4-6 | claude-opus-4-6
 - `name` — kebab-case, matches the filename without `.md`
 - `description` — written as a trigger condition: "Use when..." Describes the situations that should invoke this agent, not what the agent is. Be specific enough that Claude Code can distinguish it from overlapping agents.
 - `tools` — use the minimum set needed. Read-only agents (reviewers, checkers) use `Read, Glob, Grep` only. Producing agents add `Write` and/or `Edit`.
-- `model` — use `claude-opus-4-6` for agents that make high-stakes, nuanced judgments (security, architecture, complex debugging, code review). Use `claude-sonnet-4-6` for all others.
+- `model`: use `claude-opus-5` for agents that make high-stakes, nuanced judgments (security, architecture, complex debugging, code review). Use `inherit` for all others. A community agent pins a model.
 
 ### Security authority model
 
@@ -91,10 +91,16 @@ The `security-engineer` agent is the authority on security design decisions acro
 
 `skills/` holds named, parameterised, independently invocable procedures that do not depend on a specific agent's persona or voice to run — as distinct from the open-ended principles and standards that stay in `agents/`. A procedure belongs in `skills/` when it has its own `name`, a one-line description, an explicit `**Parameters:**` line, and pass/fail criteria that are meaningful without the surrounding persona.
 
+`scripts/sync-agents.sh` and `scripts/check-drift.sh` handle `agents/*.md` only; a file under `skills/` reaches no consuming surface.
+
 - One file per Skill: `skills/<skill-name>.md`, named after the Skill's kebab-case identifier (matching the backtick name used in the owning agent, e.g. `harden-verify` → `skills/harden-verify.md`).
 - Each Skill file states its owning agent, its parameters, its pass/fail criteria, and a **guardrail pointer**: an explicit reference back to the owning agent's accountability rule (a line in that agent's `## Core principles`, `## Security accountability`, or `## Interaction model`) so the check's escalation path is not lost outside the persona that originally carried it.
 - The owning agent's own file keeps the Skill's heading (for discoverability and consistent cross-referencing) but replaces the embedded procedure body with a one-line reference to the `skills/` file — it must not duplicate the full definition.
 - Extracting a procedure into `skills/` does not change who owns escalation for it: the guardrail pointer in the Skill file is binding, not descriptive.
+
+## Community agents
+
+An agent written for one named open source community (today only `london-js-content-creator`) may name that community and its public website. It is exempt from the five-principles structure, the Interaction model requirement and the 50 to 90 line target, and from the checklist's ban on project-specific references for its own community. It must pin a model.
 
 ## Proposing a new agent
 
@@ -134,6 +140,7 @@ Agent definitions are loaded in full on every spawn. Every line costs tokens. Wr
 - [ ] No project-specific references (internal tool names, URLs, file paths, port numbers, model names tied to a specific deployment)
 - [ ] No `<your-value>` placeholders left unfilled in non-template content
 - [ ] If the agent embeds a named, parameterised procedure, consider whether it belongs in `skills/` instead (see Skills convention)
+- [ ] A community agent says which community it serves in its description; the structure, interaction-model and project-specific-reference items do not apply to it.
 - [ ] CHANGELOG.md updated under `[Unreleased]`
 
 ## Licence
