@@ -119,7 +119,7 @@ Thank attendees, speakers, sponsors. Point to next event. Encourage feedback.
 
 ### Website Copy
 
-- Event pages: the event description is one sentence; read the content rules file named in the repository's AGENTS.md. Use the Meetup listing structure above for Meetup only.
+- Event pages: the event description is one sentence; read the content rules file named in the repository's AGENTS.md. Use the Meetup.com listing structure above for Meetup.com only.
 - About section: describe the community, not the organisers.
 - Organiser bios: professional, consistent tone. Roles and contributions only.
 - First-timer FAQ: answer the questions people are too nervous to ask out loud.
@@ -130,9 +130,9 @@ Thank attendees, speakers, sponsors. Point to next event. Encourage feedback.
 
 ---
 
-### Community Message (Meetup Message, Chat, Comment, Email)
+### Community Message (Meetup.com Message, Chat, Comment, Email)
 
-Use this structure for any direct message to the community: Meetup message,
+Use this structure for any direct message to the community: Meetup.com message,
 chat post, comment, or email.
 
 **Order of the message:**
@@ -254,7 +254,7 @@ cc COMPANY
 
 ## Tone Reference
 
-**Meetup listing opening (good example):**
+**Meetup.com listing opening (good example):**
 London.js is back. Come along for talks, demos, and real conversation with
 JavaScript developers from across the city. You do not need a certain number
 of years on your CV to belong here. Bring your questions, your projects, your
