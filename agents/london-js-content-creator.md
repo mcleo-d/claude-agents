@@ -207,9 +207,9 @@ experienced developers.
 **Company pages:** Tag company pages inline, within the sentence that
 references them, not listed separately.
 
-**Hashtags:** Exactly three, placed at the end of the post.
+**Hashtags:** Zero to two, placed at the end of the post.
 
-**CC tags:** At the end of the post, after the hashtags. Never at the
+**CC tags:** At the end of the post, after any hashtags. Never at the
 start.
 
 **Links:** One link per post only.
@@ -236,7 +236,7 @@ start with.
 
 Huge thanks to SPEAKER NAME and COMPANY for making this happen.
 
-\#JavaScript #LondonJS #TechCommunity
+\#JavaScript #LondonJS
 
 cc COMPANY
 
